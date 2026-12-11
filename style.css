@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+/* ── Browser surfaces ───────────────────────────────────────────── */
+::selection {
+    background: rgb(255 255 255 / 0.25);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ── Transparency stage ───────────────────────────────────────────
+   Subtle checkerboard reads as "transparency happens here" and
+   shows the alpha of cut-out results. */
+.checker {
+    background-color: #151821;
+    background-image: repeating-conic-gradient(rgb(255 255 255 / 0.04) 0% 25%, transparent 0% 50%);
+    background-size: 16px 16px;
+}
+
+/* ── Dropzone states ────────────────────────────────────────────── */
+.dropzone {
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dropzone:hover {
+    border-color: rgb(255 255 255 / 0.22);
+}
+
+.dropzone.drag-active {
+    border-color: rgb(255 255 255 / 0.45);
+    background-color: rgb(255 255 255 / 0.04);
+}
+
+/* ── Loading spinner (inside the primary button) ────────────────── */
+.spinner {
+    display: none;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 9999px;
+    animation: spin 700ms linear infinite;
+}
+
+#removeBtn.processing .spinner {
+    display: inline-block;
+}
+
+#removeBtn.processing .btn-icon {
+    display: none;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Motion moments ─────────────────────────────────────────────── */
+.fade-in {
+    animation: fade-in 200ms ease-out;
+}
+
+.result-in {
+    animation: result-in 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes result-in {
+    from {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in,
+    .result-in,
+    .spinner {
+        animation: none;
+    }
+}
+
+/* ── Disabled affordance ────────────────────────────────────────── */
+.is-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
